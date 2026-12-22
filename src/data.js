@@ -19,7 +19,7 @@ export const profile = {
     email: 'shuklayash457@gmail.com',
     phone: '+91 9838576734',
     phoneRaw: '9838576734',
-    github: 'https://github.com/yashshuklaaa',
+    github: 'https://github.com/yashtroology-bot',
     linkedin: 'https://www.linkedin.com/in/yash-shukla-b92553212/',
     resume: '/yash_updated_resume_2026.pdf',
     resumeDownloadName: 'yash_updated_resume_2026.pdf',
@@ -153,7 +153,7 @@ export const projects = [
             'Offloaded heavy PDF parsing and embedding jobs to BullMQ + Redis background workers with live WebSocket progress',
         ],
         tech: ['FastAPI', 'Node.js', 'React', 'LangChain', 'ChromaDB', 'Redis', 'BullMQ', 'SSE'],
-        links: { github: 'https://github.com/yashshuklaaa' },
+        links: { github: 'https://github.com/yashtroology-bot' },
     },
     {
         title: 'Jalshaala: Full-Stack MOOC Ed-Tech Platform',

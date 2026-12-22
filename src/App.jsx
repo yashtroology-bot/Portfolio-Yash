@@ -1052,7 +1052,7 @@ function Contact() {
                                 </a>
                                 <a id="contact-github" href={profile.github} target="_blank" rel="noopener noreferrer" className="contact-row">
                                     <span className="contact-ico"><FiGithub /></span>
-                                    <span className="contact-row-text"><small>GitHub</small>github.com/yashshuklaaa</span>
+                                    <span className="contact-row-text"><small>GitHub</small>github.com/yashtroology-bot</span>
                                     <FiArrowUpRight className="contact-arrow" />
                                 </a>
                                 <a
