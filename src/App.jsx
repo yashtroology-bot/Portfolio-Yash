@@ -14,7 +14,7 @@ import {
     SiGeeksforgeeks, SiGooglecloud, SiFastapi, SiRedis, SiNextdotjs, SiSocketdotio,
 } from 'react-icons/si'
 import {
-    profile, stats, pillars, expertise, experiences, projects, skillGroups,
+    profile, stats, impactHighlights, expertise, experiences, projects, skillGroups,
     marquee, achievements, education,
 } from './data'
 
@@ -37,11 +37,11 @@ const Icon = ({ name, ...rest }) => {
 
 const NAV = [
     { label: 'About', id: 'about' },
-    { label: 'Expertise', id: 'expertise' },
+    { label: 'What I Do', id: 'expertise' },
     { label: 'Experience', id: 'experience' },
     { label: 'Projects', id: 'projects' },
     { label: 'Skills', id: 'skills' },
-    { label: 'Achievements', id: 'achievements' },
+    { label: 'Proof of Work', id: 'achievements' },
     { label: 'Contact', id: 'contact' },
 ]
 
@@ -60,7 +60,7 @@ const reveal = {
 const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
 /* ───────────────────────── Hooks ───────────────────────── */
-function useTypewriter(words, { type = 70, erase = 35, hold = 1800 } = {}) {
+function useTypewriter(words, { type = 65, erase = 32, hold = 2000 } = {}) {
     const [index, setIndex] = useState(0)
     const [text, setText] = useState('')
     const [deleting, setDeleting] = useState(false)
@@ -200,7 +200,6 @@ function CursorGlow() {
     return <div className="cursor-glow" aria-hidden="true" />
 }
 
-// Card that tracks mouse for a localised spotlight border
 const GlowCard = forwardRef(function GlowCard({ className = '', children, as: Tag = motion.div, ...rest }, ref) {
     const onMove = (e) => {
         const r = e.currentTarget.getBoundingClientRect()
@@ -287,7 +286,14 @@ function Navbar() {
                     </nav>
 
                     <div className="nav-actions">
-                        <a id="nav-resume" href={profile.resume} download="yash_updated_resume.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm nav-resume-btn">
+                        <a
+                            id="nav-resume"
+                            href={profile.resume}
+                            download={profile.resumeDownloadName}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-ghost btn-sm nav-resume-btn"
+                        >
                             <span className="nav-resume-label">Resume</span> <FiDownload />
                         </a>
                         <button id="nav-toggle" className="nav-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
@@ -315,7 +321,7 @@ function Navbar() {
                         <motion.a
                             id="mobile-nav-resume"
                             href={profile.resume}
-                            download="yash_updated_resume.pdf"
+                            download={profile.resumeDownloadName}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn btn-primary mobile-resume-cta"
@@ -332,23 +338,52 @@ function Navbar() {
     )
 }
 
-/* ───────────────────────── Hero ───────────────────────── */
-const CODE = [
-    [['k', 'from '], ['v', 'fastapi '], ['k', 'import '], ['f', 'FastAPI']],
-    [['k', 'from '], ['v', 'langchain.agents '], ['k', 'import '], ['f', 'create_mql_agent']],
-    [['k', 'from '], ['v', 'chromadb '], ['k', 'import '], ['f', 'Client']],
-    [],
-    [['v', 'pipeline'], ['p', ' = '], ['f', 'OmniRAG'], ['p', '({']],
-    [['p', '  vector_store: '], ['f', 'ChromaDB'], ['p', '(reranker='], ['s', '"cross-encoder"'], ['p', '),']],
-    [['p', '  agent: '], ['s', '"text-to-mql"'], ['p', ', '], ['v', 'queue: '], ['s', '"bullmq-redis"'], ['p', ',']],
-    [['p', '  stream: '], ['f', 'SSE'], ['p', '(model='], ['s', '"llama-3.1-groq"'], ['p', ')']],
-    [['p', '})']],
-    [],
-    [['c', '// ✓ 12 chunks retrieved & reranked · 142ms']],
-    [['c', '// ✓ token streaming active via SSE']],
+/* ───────────────────────── Hero (Balanced Frontend TS + AI FastAPI Tabs) ───────────────────────── */
+const CODE_TABS = [
+    {
+        key: 'ts',
+        label: 'Frontend TS',
+        file: 'copilot / useRagStream.tsx',
+        lines: [
+            [['k', 'export async function '], ['f', 'streamCopilot'], ['p', '(prompt: '], ['v', 'string'], ['p', ', onChunk: '], ['f', 'ChunkHandler'], ['p', ') {']],
+            [['p', '  '], ['k', 'const '], ['v', 'res '], ['p', '= '], ['k', 'await '], ['f', 'fetch'], ['p', '('], ['s', '"/api/v1/copilot/stream"'], ['p', ', { method: '], ['s', '"POST"'], ['p', ' })']],
+            [['p', '  '], ['k', 'const '], ['v', 'reader '], ['p', '= res.body!.'], ['f', 'pipeThrough'], ['p', '('], ['k', 'new '], ['f', 'TextDecoderStream'], ['p', '()).'], ['f', 'getReader'], ['p', '()']],
+            [],
+            [['p', '  '], ['k', 'while '], ['p', '('], ['k', 'true'], ['p', ') {']],
+            [['p', '    '], ['k', 'const '], ['p', '{ value, done } = '], ['k', 'await '], ['v', 'reader'], ['p', '.'], ['f', 'read'], ['p', '()']],
+            [['p', '    '], ['k', 'if '], ['p', '(done) '], ['k', 'break']],
+            [['p', '    '], ['f', 'onChunk'], ['p', '('], ['f', 'parseSSE'], ['p', '<'], ['v', 'RechartsBlock | Citation | QuoteAction'], ['p', '>(value))']],
+            [['p', '  }']],
+            [['p', '}']],
+            [['c', '// ✓ 60-FPS ReadableStream SSE · inline Recharts & PDF citations']],
+            [['c', '// ✓ 95+ Lighthouse · strict TypeScript · -45% render time']],
+        ],
+    },
+    {
+        key: 'py',
+        label: 'AI FastAPI',
+        file: 'omnirag / rag_engine.py',
+        lines: [
+            [['k', 'from '], ['v', 'fastapi '], ['k', 'import '], ['f', 'FastAPI']],
+            [['k', 'from '], ['v', 'fastapi.responses '], ['k', 'import '], ['f', 'StreamingResponse']],
+            [],
+            [['p', '@app.'], ['f', 'post'], ['p', '('], ['s', '"/v1/query/stream"'], ['p', ')']],
+            [['k', 'async def '], ['f', 'query_agent'], ['p', '(req: '], ['v', 'QueryPayload'], ['p', ') -> '], ['f', 'StreamingResponse'], ['p', ':']],
+            [['p', '  docs = '], ['k', 'await '], ['f', 'hybrid_retrieve'], ['p', '(req.q, top_k='], ['v', '12'], ['p', ')']],
+            [['p', '  ranked = '], ['f', 'rerank_chunks'], ['p', '(req.q, docs, threshold='], ['v', '0.82'], ['p', ')']],
+            [['p', '  stream = '], ['f', 'dispatch_tools_and_stream'], ['p', '(ranked, user_role=req.role)']],
+            [['p', '  '], ['k', 'return '], ['f', 'StreamingResponse'], ['p', '(stream, media_type='], ['s', '"text/event-stream"'], ['p', ')']],
+            [],
+            [['c', '# ✓ RBAC-scoped retrieval + tool calling · -65% perceived latency']],
+            [['c', '# ✓ async worker queue & SSE pipeline active']],
+        ],
+    },
 ]
 
 function HeroTerminal() {
+    const [tabKey, setTabKey] = useState('ts')
+    const activeTab = CODE_TABS.find((t) => t.key === tabKey) || CODE_TABS[0]
+
     return (
         <motion.div
             className="terminal"
@@ -358,33 +393,51 @@ function HeroTerminal() {
         >
             <div className="terminal-bar">
                 <span className="dot dot-r" /><span className="dot dot-y" /><span className="dot dot-g" />
-                <span className="terminal-title mono">omnirag / rag_engine.py</span>
+                <span className="terminal-title mono">{activeTab.file}</span>
+                <div className="terminal-tabs" role="tablist" aria-label="Code preview language">
+                    {CODE_TABS.map((t) => (
+                        <button
+                            key={t.key}
+                            type="button"
+                            role="tab"
+                            aria-selected={tabKey === t.key}
+                            className={`terminal-tab mono ${tabKey === t.key ? 'is-active' : ''}`}
+                            onClick={() => setTabKey(t.key)}
+                        >
+                            {t.label}
+                        </button>
+                    ))}
+                </div>
                 <span className="terminal-live"><span className="pulse" />live</span>
             </div>
-            <pre className="terminal-body mono">
-                {CODE.map((line, i) => (
-                    <motion.div
-                        key={i}
-                        className="code-line"
-                        initial={{ opacity: 0, x: -8 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.4 + i * 0.08 }}
-                    >
-                        <span className="ln">{String(i + 1).padStart(2, '0')}</span>
-                        {line.map(([t, s], j) => <span key={j} className={`tk-${t}`}>{s}</span>)}
-                        {i === CODE.length - 1 && <span className="caret" />}
-                    </motion.div>
-                ))}
-            </pre>
+
+            <AnimatePresence mode="wait">
+                <motion.pre
+                    key={activeTab.key}
+                    className="terminal-body mono"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2 }}
+                >
+                    {activeTab.lines.map((line, i) => (
+                        <div key={i} className="code-line">
+                            <span className="ln">{String(i + 1).padStart(2, '0')}</span>
+                            {line.map(([t, s], j) => <span key={j} className={`tk-${t}`}>{s}</span>)}
+                            {i === activeTab.lines.length - 1 && <span className="caret" />}
+                        </div>
+                    ))}
+                </motion.pre>
+            </AnimatePresence>
 
             <motion.div className="float-chip chip-a" animate={{ y: [0, -6, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
-                <SiOpenai /> <div><b>Gen AI</b><small>Llama-3.1 · RAG</small></div>
+                <SiTypescript /> <div><b>Frontend UI</b><small>React · Next.js · 95+ LH</small></div>
             </motion.div>
             <motion.div className="float-chip chip-b" animate={{ y: [0, 6, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
-                <SiFastapi /> <div><b>Full Stack AI</b><small>FastAPI · React · Node</small></div>
+                <SiNodedotjs /> <div><b>Distributed API</b><small>Node · FastAPI · Go</small></div>
             </motion.div>
             <motion.div className="float-chip chip-c" animate={{ y: [0, -5, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}>
-                <FiDatabase /> <div><b>RAG &amp; Queues</b><small>ChromaDB · Redis</small></div>
+                <LuBrainCircuit /> <div><b>Production RAG</b><small>SSE · Tool Calling</small></div>
             </motion.div>
         </motion.div>
     )
@@ -405,19 +458,19 @@ function Hero() {
                 <div className="hero-grid">
                     <motion.div className="hero-copy" initial="hidden" animate="visible">
                         <motion.div className="status-pill" variants={reveal}>
-                            <span className="status-dot" /> Open to Full Stack &amp; AI Engineering roles
+                            <span className="status-dot" /> Senior Full Stack Engineer · Open to Relocate &amp; Remote
                         </motion.div>
 
                         <motion.p className="hero-hello mono" variants={reveal} custom={1}>
-                            Hi, I&apos;m {profile.name} —
+                            Hi, I&apos;m {profile.name} — {profile.title}
                         </motion.p>
 
                         <motion.h1 className="hero-title" variants={reveal} custom={2}>
                             <span className="hero-line">Engineering</span>
                             <span className="hero-line">
-                                <span className="text-gradient">intelligent</span> software
+                                <span className="text-gradient">scalable</span> web &amp; AI
                             </span>
-                            <span className="hero-line hero-line--muted">end to end.</span>
+                            <span className="hero-line hero-line--muted">systems end to end.</span>
                         </motion.h1>
 
                         <motion.div className="role-rotator" variants={reveal} custom={3}>
@@ -432,13 +485,20 @@ function Hero() {
 
                         <motion.div className="hero-cta" variants={reveal} custom={5}>
                             <button id="hero-cta-projects" className="btn btn-primary" onClick={() => scrollToId('projects')}>
-                                View my work <FiArrowRight />
+                                View selected work <FiArrowRight />
                             </button>
-                            <a id="hero-cta-resume" href={profile.resume} download="yash_updated_resume.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                                <FiDownload /> Resume
+                            <a
+                                id="hero-cta-resume"
+                                href={profile.resume}
+                                download={profile.resumeDownloadName}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn btn-ghost"
+                            >
+                                <FiDownload /> Resume (2026)
                             </a>
                             <button id="hero-cta-contact" className="btn btn-ghost" onClick={() => scrollToId('contact')}>
-                                <HiOutlineSparkles /> Let&apos;s build together
+                                <HiOutlineSparkles /> Get in touch
                             </button>
                         </motion.div>
 
@@ -446,6 +506,7 @@ function Hero() {
                             <a id="hero-github" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FiGithub /></a>
                             <a id="hero-linkedin" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FiLinkedin /></a>
                             <a id="hero-email" href={`mailto:${profile.email}`} aria-label="Email"><FiMail /></a>
+                            <a id="hero-phone" href={`tel:+91${profile.phoneRaw}`} aria-label="Phone"><FiPhone /></a>
                             <span className="hero-socials-line" />
                             <span className="mono hero-loc"><FiMapPin /> {profile.location}</span>
                         </motion.div>
@@ -483,42 +544,32 @@ function Marquee() {
     )
 }
 
-/* ───────────────────────── About / Pillars ───────────────────────── */
+/* ───────────────────────── About (Short 2–3 Sentences + Concrete Impact) ───────────────────────── */
 function About() {
     return (
-        <section className="section" id="about">
+        <section className="section section--compact" id="about">
             <div className="container">
                 <SectionHeader
                     eyebrow="About"
-                    title="Two disciplines,"
-                    accent="one engineer."
-                    sub={`I'm ${profile.firstName} — a Full Stack & AI Developer with 3.8+ years of experience, currently at ${profile.currentCompany}. I build scalable platforms and intelligent features: government platforms used by thousands (UPSDMA), an Ed-Tech MOOC platform (Jalshaala), and ScalePart, an AI-driven eVehicle platform.`}
+                    title="Full-stack ownership,"
+                    accent="measurable impact."
+                    sub={profile.aboutSummary}
                 />
 
-                <div className="pillars">
-                    {pillars.map((p, i) => (
+                <div className="impact-grid">
+                    {impactHighlights.map((item, i) => (
                         <GlowCard
-                            key={p.key}
-                            className={`pillar pillar--${p.key}`}
+                            key={item.label}
+                            className="impact-card"
                             initial="hidden"
                             whileInView="visible"
                             viewport={VIEWPORT}
                             variants={reveal}
                             custom={i}
                         >
-                            <div className="pillar-head">
-                                <div className="pillar-icon">{p.key === 'ai' ? <LuBrainCircuit /> : <FiCode />}</div>
-                                <div>
-                                    <span className="pillar-eyebrow mono">{p.eyebrow}</span>
-                                    <h3>{p.title}</h3>
-                                </div>
-                            </div>
-                            <p>{p.description}</p>
-                            <ul>
-                                {p.points.map((pt) => (
-                                    <li key={pt}><FiCheck /> <span>{pt}</span></li>
-                                ))}
-                            </ul>
+                            <div className="impact-metric">{item.metric}</div>
+                            <h3>{item.label}</h3>
+                            <p>{item.detail}</p>
                         </GlowCard>
                     ))}
                 </div>
@@ -527,22 +578,27 @@ function About() {
     )
 }
 
-/* ───────────────────────── Expertise (Bento) ───────────────────────── */
+/* ───────────────────────── What I Do (3 Crisp Pillars) ───────────────────────── */
 function Expertise() {
     return (
-        <section className="section" id="expertise">
+        <section className="section section--compact" id="expertise">
             <div className="container">
-                <SectionHeader eyebrow="What I do" title="Where product meets" accent="intelligence." sub="From pixel-perfect interfaces to retrieval pipelines — the full surface area of a modern AI product." />
+                <SectionHeader
+                    eyebrow="What I do"
+                    title="Three pillars,"
+                    accent="production depth."
+                    sub="Frontend craftsmanship, resilient distributed systems, and grounded AI engineering under one roof."
+                />
                 <div className="bento">
                     {expertise.map((e, i) => (
                         <GlowCard
                             key={e.title}
-                            className={`bento-item ${e.size === 'wide' ? 'bento-wide' : ''}`}
+                            className="bento-item"
                             initial="hidden"
                             whileInView="visible"
                             viewport={VIEWPORT}
                             variants={reveal}
-                            custom={i % 3}
+                            custom={i}
                         >
                             <div className="bento-top">
                                 <div className="bento-icon"><Icon name={e.icon} /></div>
@@ -550,6 +606,13 @@ function Expertise() {
                             </div>
                             <h3>{e.title}</h3>
                             <p>{e.text}</p>
+                            {e.stack && (
+                                <div className="chips bento-chips">
+                                    {e.stack.map((s) => (
+                                        <span key={s} className="chip">{s}</span>
+                                    ))}
+                                </div>
+                            )}
                         </GlowCard>
                     ))}
                 </div>
@@ -574,7 +637,7 @@ function Experience() {
     return (
         <section className="section" id="experience">
             <div className="container">
-                <SectionHeader eyebrow="Experience" title="Where I've" accent="shipped." sub="Three roles across gov-tech, AI products and SaaS." />
+                <SectionHeader eyebrow="Experience" title="Where I've" accent="shipped." sub="3.9+ years shipping multi-tenant SaaS, enterprise automations, and SSR web platforms." />
 
                 <motion.div className="exp" initial="hidden" whileInView="visible" viewport={VIEWPORT} variants={reveal}>
                     <div className="exp-tabs" role="tablist">
@@ -639,17 +702,111 @@ function Experience() {
     )
 }
 
+/* ───────────────────────── Visual Preview Slot (aspect-video) ───────────────────────── */
+function ProjectPreview({ preview }) {
+    const [imgLoaded, setImgLoaded] = useState(false)
+    const [imgFailed, setImgFailed] = useState(false)
+
+    if (!preview) return null
+
+    return (
+        <div className={`project-preview project-preview--${preview.variant}`}>
+            <div className="project-preview-chrome">
+                <span className="preview-dots"><i /><i /><i /></span>
+                <span className="preview-domain mono">{preview.domain}</span>
+                <span className="preview-slot-tag mono">16:9</span>
+            </div>
+
+            <div className="project-preview-stage">
+                {preview.src && !imgFailed && (
+                    <img
+                        src={preview.src}
+                        alt={preview.alt}
+                        loading="lazy"
+                        onLoad={() => setImgLoaded(true)}
+                        onError={() => setImgFailed(true)}
+                        className={`project-preview-img ${imgLoaded ? 'is-loaded' : ''}`}
+                    />
+                )}
+
+                {(!imgLoaded || imgFailed) && (
+                    <div className="project-preview-mockup" aria-hidden="true">
+                        {preview.variant === 'scalepart' && (
+                            <div className="mockup-layout">
+                                <div className="mockup-panel">
+                                    <div className="mockup-kicker mono">RAG Copilot · SSE + Recharts</div>
+                                    <div className="mockup-bars">
+                                        <span style={{ height: '42%' }} />
+                                        <span style={{ height: '68%' }} />
+                                        <span style={{ height: '54%' }} />
+                                        <span style={{ height: '88%' }} />
+                                        <span style={{ height: '74%' }} />
+                                        <span style={{ height: '95%' }} />
+                                    </div>
+                                </div>
+                                <div className="mockup-panel mockup-panel--side">
+                                    <div className="mockup-kicker mono">ScaleTruth IoT · GIS</div>
+                                    <div className="mockup-stat-line"><b>50K+</b><small>Virtualized rows</small></div>
+                                    <div className="mockup-stat-line"><b>-60%</b><small>API latency</small></div>
+                                </div>
+                            </div>
+                        )}
+
+                        {preview.variant === 'omnirag' && (
+                            <div className="mockup-flow">
+                                <div className="mockup-node mono">ChromaDB + BM25</div>
+                                <span className="mockup-arrow">→</span>
+                                <div className="mockup-node mockup-node--accent mono">Cross-Encoder</div>
+                                <span className="mockup-arrow">→</span>
+                                <div className="mockup-node mono">Text-to-MQL · SSE</div>
+                            </div>
+                        )}
+
+                        {preview.variant === 'jalshaala' && (
+                            <div className="mockup-layout">
+                                <div className="mockup-panel">
+                                    <div className="mockup-kicker mono">Interactive Course Player</div>
+                                    <div className="mockup-progress">
+                                        <div className="mockup-progress-fill" />
+                                    </div>
+                                    <div className="mockup-lines">
+                                        <span /><span style={{ width: '72%' }} />
+                                    </div>
+                                </div>
+                                <div className="mockup-panel mockup-panel--side">
+                                    <div className="mockup-kicker mono">Instructor &amp; Student</div>
+                                    <div className="mockup-stat-line"><b>MOOC</b><small>Role-gated LMS</small></div>
+                                </div>
+                            </div>
+                        )}
+
+                        {preview.badges && (
+                            <div className="preview-badges">
+                                {preview.badges.map((b) => (
+                                    <span key={b} className="preview-badge mono">{b}</span>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                )}
+            </div>
+        </div>
+    )
+}
+
 /* ───────────────────────── Projects ───────────────────────── */
 const FILTERS = [
     { key: 'all', label: 'All work' },
-    { key: 'ai', label: 'Gen AI' },
     { key: 'fullstack', label: 'Full Stack' },
+    { key: 'ai', label: 'Gen AI & RAG' },
 ]
 
 function Projects() {
     const [filter, setFilter] = useState('all')
     const [modalProject, setModalProject] = useState(null)
-    const list = projects.filter((p) => filter === 'all' || p.category === filter)
+    const list = projects.filter(
+        (p) => filter === 'all' || (p.categories ? p.categories.includes(filter) : p.category === filter),
+    )
 
     useEffect(() => {
         const onKeyDown = (e) => {
@@ -663,7 +820,12 @@ function Projects() {
         <section className="section" id="projects">
             <div className="container">
                 <div className="section-top">
-                    <SectionHeader eyebrow="Selected work" title="Things I've" accent="built." sub="Production systems, AI pipelines and live platforms — built for real users." />
+                    <SectionHeader
+                        eyebrow="Selected work"
+                        title="Systems I've"
+                        accent="architected."
+                        sub="Live multi-tenant SaaS, streaming RAG platforms, and high-concurrency production applications."
+                    />
 
                     <div className="filters" role="tablist" aria-label="Project categories">
                         {FILTERS.map((f) => (
@@ -694,6 +856,8 @@ function Projects() {
                                 exit={{ opacity: 0, scale: 0.97 }}
                                 transition={{ duration: 0.35 }}
                             >
+                                {p.preview && <ProjectPreview preview={p.preview} />}
+
                                 <div className="project-body">
                                     <div className="project-top">
                                         <div className={`project-badge-icon project-badge-icon--${p.category}`}>
@@ -771,6 +935,11 @@ function Projects() {
                                 <span className="project-label mono">{modalProject.label}</span>
                                 <h2>{modalProject.title}</h2>
                             </div>
+                            {modalProject.preview && (
+                                <div className="project-modal-preview">
+                                    <ProjectPreview preview={modalProject.preview} />
+                                </div>
+                            )}
                             <p className="project-modal-desc">{modalProject.description}</p>
                             {modalProject.highlights && (
                                 <>
@@ -797,7 +966,7 @@ function Projects() {
                                     )}
                                     {modalProject.links.live && (
                                         <a href={modalProject.links.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-                                            Live Demo <FiArrowUpRight />
+                                            Live Platform <FiArrowUpRight />
                                         </a>
                                     )}
                                 </div>
@@ -815,7 +984,7 @@ function Skills() {
     return (
         <section className="section" id="skills">
             <div className="container">
-                <SectionHeader eyebrow="Toolkit" title="The stack behind" accent="the work." sub="Production tools across Generative AI, distributed backends, modern frontends and cloud." />
+                <SectionHeader eyebrow="Toolkit" title="The stack behind" accent="the work." sub="Production tools across modern frontends, distributed backends, cloud DevOps, and AI/RAG." />
                 <div className="skills">
                     {skillGroups.map((g, gi) => (
                         <GlowCard
@@ -851,7 +1020,7 @@ function Credentials() {
     return (
         <section className="section" id="achievements">
             <div className="container">
-                <SectionHeader eyebrow="Proof of work" title="Problem solver" accent="at heart." sub="Consistent competitive programming fundamentals backed by an engineering degree." />
+                <SectionHeader eyebrow="Proof of work" title="Problem solver" accent="at heart." sub="Consistent algorithmic fundamentals backed by an engineering degree." />
                 <div className="achievements">
                     {achievements.map((a, i) => (
                         <GlowCard key={a.title} className="achievement" initial="hidden" whileInView="visible" viewport={VIEWPORT} variants={reveal} custom={i}>
@@ -907,11 +1076,10 @@ function Contact() {
                         <div className="contact-copy">
                             <span className="eyebrow"><span className="eyebrow-line" />Contact</span>
                             <h2 className="contact-title">
-                                Have an idea worth <span className="text-gradient">shipping?</span>
+                                Have a product worth <span className="text-gradient">shipping?</span>
                             </h2>
                             <p>
-                                Whether it&apos;s a full stack platform, an LLM-powered feature or an AI agent for your
-                                workflow — I&apos;d love to hear about it.
+                                Open to Senior Full Stack Engineer opportunities ({profile.location}). Reach out directly or download my latest 2026 resume below.
                             </p>
 
                             <div className="contact-list">
@@ -920,14 +1088,26 @@ function Contact() {
                                     <span className="contact-row-text"><small>Email</small>{profile.email}</span>
                                     <FiArrowUpRight className="contact-arrow" />
                                 </a>
-                                <a id="contact-phone" href={`tel:${profile.phone.replace(/\s/g, '')}`} className="contact-row">
+                                <a id="contact-phone" href={`tel:+91${profile.phoneRaw}`} className="contact-row">
                                     <span className="contact-ico"><FiPhone /></span>
                                     <span className="contact-row-text"><small>Phone</small>{profile.phone}</span>
                                     <FiArrowUpRight className="contact-arrow" />
                                 </a>
                                 <a id="contact-linkedin" href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="contact-row">
                                     <span className="contact-ico"><FiLinkedin /></span>
-                                    <span className="contact-row-text"><small>LinkedIn</small>yash-shukla</span>
+                                    <span className="contact-row-text"><small>LinkedIn</small>linkedin.com/in/yash-shukla-b92553212</span>
+                                    <FiArrowUpRight className="contact-arrow" />
+                                </a>
+                                <a
+                                    id="contact-resume"
+                                    href={profile.resume}
+                                    download={profile.resumeDownloadName}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="contact-row"
+                                >
+                                    <span className="contact-ico"><FiDownload /></span>
+                                    <span className="contact-row-text"><small>Resume (PDF)</small>yash_updated_resume_2026.pdf</span>
                                     <FiArrowUpRight className="contact-arrow" />
                                 </a>
                             </div>
@@ -943,8 +1123,8 @@ function Contact() {
                                 <label htmlFor="contact-email-input">Email address</label>
                             </div>
                             <div className="field">
-                                <textarea id="contact-message" name="message" rows={3} value={form.message} onChange={onChange} placeholder=" " required />
-                                <label htmlFor="contact-message">Tell me about your project</label>
+                                <textarea id="contact-message" name="message" rows={4} value={form.message} onChange={onChange} placeholder=" " required />
+                                <label htmlFor="contact-message">Role or project details</label>
                             </div>
                             <button id="contact-submit" type="submit" className="btn btn-primary btn-block">
                                 {sent ? <><FiCheck /> Opening your mail app…</> : <>Send message <FiSend /></>}
@@ -965,7 +1145,7 @@ function Footer() {
                     <span className="logo-mark">YS</span>
                     <div>
                         <b>{profile.name}</b>
-                        <small>Full Stack &amp; AI Developer</small>
+                        <small>{profile.title}</small>
                     </div>
                 </div>
                 <p className="mono footer-copy">© {new Date().getFullYear()} — designed &amp; engineered by {profile.firstName}</p>
