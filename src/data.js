@@ -33,75 +33,27 @@ export const stats = [
     { value: 831, suffix: '', label: 'Day LeetCode streak' },
 ]
 
-export const impactHighlights = [
-    {
-        metric: '45%',
-        label: 'Faster UI Renders',
-        detail: '60-FPS virtualization across 50,000+ enterprise records & SSR optimization',
-    },
-    {
-        metric: '60%',
-        label: 'Lower API Latency',
-        detail: 'Indexed queries, cursor pagination & TanStack Query hydration',
-    },
-    {
-        metric: '80%',
-        label: 'Faster Doc Verification',
-        detail: 'Human-in-the-loop PDF ingestion with confidence scoring & caching',
-    },
-    {
-        metric: '95+',
-        label: 'Lighthouse Score',
-        detail: 'Code-split bundles, ARIA accessibility & 1.2s faster First Contentful Paint',
-    },
-]
-
-export const expertise = [
+export const pillarsStrip = [
     {
         icon: 'layout',
-        title: 'Frontend & UI Architecture',
         tag: 'Frontend',
-        text: 'Type-safe, accessible interfaces built for complex enterprise workflows — virtualized data grids, reusable component systems, code-split routes, and sustained 95+ Lighthouse scores.',
-        stack: [
-            'React.js',
-            'Next.js',
-            'TypeScript',
-            'AG Grid',
-            'Storybook',
-            'Tailwind CSS',
-            '95+ Lighthouse',
-        ],
+        title: 'Frontend & UI Architecture',
+        metric: '95+ Lighthouse · -45% Render Time',
+        text: 'Type-safe, accessible interfaces built for 50K+ row datasets — 60-FPS virtualized grids, SSR, and modular design systems.',
     },
     {
         icon: 'server',
-        title: 'Distributed Backend & Realtime',
         tag: 'Backend',
-        text: 'High-throughput REST and GraphQL services, multi-tenant RBAC, asynchronous worker queues, and low-latency bidirectional event streaming built for traffic surges.',
-        stack: [
-            'Node.js',
-            'Express',
-            'Python FastAPI',
-            'Go',
-            'PostgreSQL / MongoDB',
-            'Redis',
-            'BullMQ',
-            'Socket.IO',
-            'SSE',
-        ],
+        title: 'Distributed Backend & Realtime',
+        metric: '-60% API Latency · Multi-Tenant RBAC',
+        text: 'High-throughput services, background job queues, and bidirectional event streaming built for concurrent traffic surges.',
     },
     {
         icon: 'brain',
+        tag: 'AI / RAG',
         title: 'Production GenAI & RAG',
-        tag: 'Gen AI',
-        text: 'Grounded AI features wired directly into product UIs — hybrid vector retrieval, precision reranking, deterministic function calling, and structured PDF-to-schema pipelines.',
-        stack: [
-            'LangChain',
-            'ChromaDB',
-            'Hybrid Search',
-            'Cross-Encoder Reranking',
-            'Tool Calling',
-            'LLM PDF Pipelines',
-        ],
+        metric: '-80% Manual Verification · -65% Wait',
+        text: 'Grounded hybrid retrieval, precision reranking, deterministic tool calling, and human-in-the-loop document pipelines.',
     },
 ]
 
@@ -259,7 +211,7 @@ export const projects = [
 // icon keys map to react-icons in App.jsx
 export const skillGroups = [
     {
-        name: 'Frontend & UI',
+        name: 'Frontend',
         skills: [
             { name: 'TypeScript', icon: 'typescript' },
             { name: 'JavaScript (ES6+)', icon: 'javascript' },
@@ -291,7 +243,7 @@ export const skillGroups = [
         ],
     },
     {
-        name: 'Databases, Cloud & DevOps',
+        name: 'Data & Cloud',
         skills: [
             { name: 'MongoDB', icon: 'mongodb' },
             { name: 'PostgreSQL', icon: 'postgres' },
@@ -306,7 +258,7 @@ export const skillGroups = [
         ],
     },
     {
-        name: 'AI / LLM & Testing',
+        name: 'AI / RAG',
         skills: [
             { name: 'RAG Architecture', icon: 'brain' },
             { name: 'LangChain', icon: 'langchain' },

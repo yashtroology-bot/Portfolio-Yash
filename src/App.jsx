@@ -14,7 +14,7 @@ import {
     SiGeeksforgeeks, SiGooglecloud, SiFastapi, SiRedis, SiNextdotjs, SiSocketdotio,
 } from 'react-icons/si'
 import {
-    profile, stats, impactHighlights, expertise, experiences, projects, skillGroups,
+    profile, stats, pillarsStrip, experiences, projects, skillGroups,
     marquee, achievements, education,
 } from './data'
 
@@ -36,8 +36,6 @@ const Icon = ({ name, ...rest }) => {
 }
 
 const NAV = [
-    { label: 'About', id: 'about' },
-    { label: 'What I Do', id: 'expertise' },
     { label: 'Experience', id: 'experience' },
     { label: 'Projects', id: 'projects' },
     { label: 'Skills', id: 'skills' },
@@ -292,7 +290,7 @@ function Navbar() {
                             download={profile.resumeDownloadName}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-ghost btn-sm nav-resume-btn"
+                            className="btn btn-primary btn-sm nav-resume-btn"
                         >
                             <span className="nav-resume-label">Resume</span> <FiDownload />
                         </a>
@@ -485,7 +483,7 @@ function Hero() {
 
                         <motion.div className="hero-cta" variants={reveal} custom={5}>
                             <button id="hero-cta-projects" className="btn btn-primary" onClick={() => scrollToId('projects')}>
-                                View selected work <FiArrowRight />
+                                View Projects <FiArrowRight />
                             </button>
                             <a
                                 id="hero-cta-resume"
@@ -495,10 +493,10 @@ function Hero() {
                                 rel="noopener noreferrer"
                                 className="btn btn-ghost"
                             >
-                                <FiDownload /> Resume (2026)
+                                <FiDownload /> Download Resume
                             </a>
                             <button id="hero-cta-contact" className="btn btn-ghost" onClick={() => scrollToId('contact')}>
-                                <HiOutlineSparkles /> Get in touch
+                                <HiOutlineSparkles /> Contact
                             </button>
                         </motion.div>
 
@@ -544,75 +542,29 @@ function Marquee() {
     )
 }
 
-/* ───────────────────────── About (Short 2–3 Sentences + Concrete Impact) ───────────────────────── */
-function About() {
+/* ───────────────────────── Compact 3-Column Strip Below Hero ───────────────────────── */
+function CorePillarsStrip() {
     return (
-        <section className="section section--compact" id="about">
+        <section className="pillars-strip" aria-label="Core engineering domains">
             <div className="container">
-                <SectionHeader
-                    eyebrow="About"
-                    title="Full-stack ownership,"
-                    accent="measurable impact."
-                    sub={profile.aboutSummary}
-                />
-
-                <div className="impact-grid">
-                    {impactHighlights.map((item, i) => (
+                <div className="pillars-strip-grid">
+                    {pillarsStrip.map((p, i) => (
                         <GlowCard
-                            key={item.label}
-                            className="impact-card"
+                            key={p.title}
+                            className="pillars-strip-card"
                             initial="hidden"
                             whileInView="visible"
                             viewport={VIEWPORT}
                             variants={reveal}
                             custom={i}
                         >
-                            <div className="impact-metric">{item.metric}</div>
-                            <h3>{item.label}</h3>
-                            <p>{item.detail}</p>
-                        </GlowCard>
-                    ))}
-                </div>
-            </div>
-        </section>
-    )
-}
-
-/* ───────────────────────── What I Do (3 Crisp Pillars) ───────────────────────── */
-function Expertise() {
-    return (
-        <section className="section section--compact" id="expertise">
-            <div className="container">
-                <SectionHeader
-                    eyebrow="What I do"
-                    title="Three pillars,"
-                    accent="production depth."
-                    sub="Frontend craftsmanship, resilient distributed systems, and grounded AI engineering under one roof."
-                />
-                <div className="bento">
-                    {expertise.map((e, i) => (
-                        <GlowCard
-                            key={e.title}
-                            className="bento-item"
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={VIEWPORT}
-                            variants={reveal}
-                            custom={i}
-                        >
-                            <div className="bento-top">
-                                <div className="bento-icon"><Icon name={e.icon} /></div>
-                                <span className={`tag tag--${e.tag.replace(/\s/g, '').toLowerCase()}`}>{e.tag}</span>
+                            <div className="pillars-strip-head">
+                                <div className="bento-icon"><Icon name={p.icon} /></div>
+                                <span className={`tag tag--${p.tag.replace(/[^a-z]/gi, '').toLowerCase()}`}>{p.tag}</span>
                             </div>
-                            <h3>{e.title}</h3>
-                            <p>{e.text}</p>
-                            {e.stack && (
-                                <div className="chips bento-chips">
-                                    {e.stack.map((s) => (
-                                        <span key={s} className="chip">{s}</span>
-                                    ))}
-                                </div>
-                            )}
+                            <h3>{p.title}</h3>
+                            <p>{p.text}</p>
+                            <div className="pillars-strip-metric mono">{p.metric}</div>
                         </GlowCard>
                     ))}
                 </div>
@@ -1098,6 +1050,11 @@ function Contact() {
                                     <span className="contact-row-text"><small>LinkedIn</small>linkedin.com/in/yash-shukla-b92553212</span>
                                     <FiArrowUpRight className="contact-arrow" />
                                 </a>
+                                <a id="contact-github" href={profile.github} target="_blank" rel="noopener noreferrer" className="contact-row">
+                                    <span className="contact-ico"><FiGithub /></span>
+                                    <span className="contact-row-text"><small>GitHub</small>github.com/yashshuklaaa</span>
+                                    <FiArrowUpRight className="contact-arrow" />
+                                </a>
                                 <a
                                     id="contact-resume"
                                     href={profile.resume}
@@ -1169,8 +1126,7 @@ export default function App() {
             <main>
                 <Hero />
                 <Marquee />
-                <About />
-                <Expertise />
+                <CorePillarsStrip />
                 <Experience />
                 <Projects />
                 <Skills />
